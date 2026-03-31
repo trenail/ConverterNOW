@@ -1,8 +1,5 @@
 import 'package:flutter/material.dart';
 
-const double singlePageFixedHeight = 650;
-const double singlePageTextSize = 18.0;
-
 /// trigger from classic drawer to drawer fixed open
 const double pixelFixedDrawer = 650;
 
@@ -23,3 +20,5 @@ const double pixelWidth3Columns = 1300;
 const double twoSidedReorderScreen = 700;
 
 const fallbackColorTheme = Colors.blue;
+
+const fallbackLocale = Locale('en');

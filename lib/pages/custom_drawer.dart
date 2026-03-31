@@ -1,11 +1,10 @@
 import 'package:converterpro/models/order.dart';
 import 'package:converterpro/utils/navigator_utils.dart';
-import 'package:converterpro/utils/property_unit_list.dart';
+import 'package:converterpro/data/property_unit_maps.dart';
 import 'package:converterpro/utils/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:translations/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 import 'package:vector_graphics/vector_graphics.dart';
@@ -24,19 +23,22 @@ class CustomDrawer extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
+
     List<Widget> headerDrawer = [];
 
     Color iconColor = getIconColor(Theme.of(context));
 
-    final Widget title = Padding(
-      padding: const EdgeInsets.symmetric(vertical: 30),
+    const title = Padding(
+      padding: EdgeInsets.symmetric(vertical: 30),
       child: Center(
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: [
-            const SvgPicture(
-              AssetBytesLoader('assets/app_icons/logo.svg.vec'),
-              width: 55,
+            SvgPicture(
+              AssetBytesLoader('assets/app_icons_opti/logo.svg.vec'),
+              width: 50,
+              height: 50,
             ),
             Text(
               'Converter NOW',
@@ -44,25 +46,27 @@ class CustomDrawer extends ConsumerWidget {
               // large as possible
               textScaler: TextScaler.noScaling,
               maxLines: 1,
-              style: GoogleFonts.josefinSans(
+              style: TextStyle(
+                fontFamily: 'JosefinSans',
                 fontWeight: FontWeight.w300,
-                textStyle: const TextStyle(fontSize: 31),
+                fontSize: 29,
               ),
             ),
           ],
         ),
       ),
     );
-    headerDrawer.add(isDrawerFixed
-        ? InkWell(
-            onTap: () => context.go('/'),
-            child: title,
-          )
-        : title);
+    headerDrawer.add(
+      ExcludeSemantics(
+        child: isDrawerFixed
+            ? InkWell(onTap: () => context.go('/'), child: title)
+            : title,
+      ),
+    );
 
     if (isDrawerFixed) {
       final keyDecoration = BoxDecoration(
-        border: Border.all(),
+        border: Border.all(color: Theme.of(context).colorScheme.onSurface),
         borderRadius: BorderRadius.circular(6),
       );
       const keyPadding = EdgeInsets.symmetric(horizontal: 4);
@@ -73,14 +77,11 @@ class CustomDrawer extends ConsumerWidget {
           label: Row(
             mainAxisAlignment: MainAxisAlignment.end,
             children: [
-              Text(AppLocalizations.of(context)!.search),
+              Text(l10n.search),
               const SizedBox(width: 16),
               Container(
                 decoration: keyDecoration,
-                child: const Padding(
-                  padding: keyPadding,
-                  child: Text('Ctrl'),
-                ),
+                child: const Padding(padding: keyPadding, child: Text('Ctrl')),
               ),
               const Padding(
                 padding: EdgeInsets.symmetric(horizontal: 2),
@@ -88,10 +89,7 @@ class CustomDrawer extends ConsumerWidget {
               ),
               Container(
                 decoration: keyDecoration,
-                child: const Padding(
-                  padding: keyPadding,
-                  child: Text('K'),
-                ),
+                child: const Padding(padding: keyPadding, child: Text('K')),
               ),
             ],
           ),
@@ -101,15 +99,18 @@ class CustomDrawer extends ConsumerWidget {
         NavigationDrawerDestination(
           key: const ValueKey('drawerItem_calculator'),
           icon: Icon(Icons.calculate_outlined, color: iconColor),
-          label: Text(AppLocalizations.of(context)!.calculator),
+          label: Text(l10n.calculator),
         ),
       );
     }
-    headerDrawer.add(NavigationDrawerDestination(
-      key: const ValueKey('drawerItem_settings'),
-      icon: Icon(Icons.settings_outlined, color: iconColor),
-      label: Text(AppLocalizations.of(context)!.settings),
-    ));
+    headerDrawer.add(
+      NavigationDrawerDestination(
+        key: const ValueKey('drawerItem_settings'),
+        icon: Icon(Icons.settings_outlined, color: iconColor),
+        selectedIcon: Icon(Icons.settings, color: iconColor),
+        label: Text(l10n.settings),
+      ),
+    );
     headerDrawer.add(
       const Padding(
         padding: EdgeInsets.symmetric(horizontal: 25.0),
@@ -117,44 +118,52 @@ class CustomDrawer extends ConsumerWidget {
       ),
     );
 
-    List<int>? conversionsOrderDrawer =
-        ref.watch(PropertiesOrderNotifier.provider).valueOrNull;
+    List<PROPERTYX>? propertiesOrdering = ref
+        .watch(PropertiesOrderNotifier.provider)
+        .value;
 
-    if (conversionsOrderDrawer == null) {
+    if (propertiesOrdering == null) {
       return const SizedBox();
     }
 
-    List<PropertyUi> propertyUiList = getPropertyUiList(context);
-    List<Widget> conversionDrawer = List<Widget>.filled(
-      propertyUiList.length,
-      const SizedBox(),
-    );
-
-    for (int i = 0; i < propertyUiList.length; i++) {
-      PropertyUi propertyUi = propertyUiList[i];
-      conversionDrawer[conversionsOrderDrawer[i]] = NavigationDrawerDestination(
-        key: ValueKey('drawerItem_${reversePageNumberListMap[i]}'),
+    final propertyUiMap = getPropertyUiMap(context);
+    final propertiesDrawer = propertiesOrdering.map((e) {
+      final propertyUi = propertyUiMap[e]!;
+      return NavigationDrawerDestination(
+        key: ValueKey('drawerItem_$e'),
         icon: SvgPicture(
-          AssetBytesLoader(propertyUi.imagePath),
+          AssetBytesLoader(propertyUi.icon),
+          width: 25,
+          height: 25,
+          colorFilter: ColorFilter.mode(iconColor, BlendMode.srcIn),
+        ),
+        selectedIcon: SvgPicture(
+          AssetBytesLoader(propertyUi.selectedIcon),
           width: 25,
           height: 25,
           colorFilter: ColorFilter.mode(iconColor, BlendMode.srcIn),
         ),
         label: Text(propertyUi.name),
       );
-    }
+    });
 
     // How many NavigationDrawerDestination elements are there in the drawer
-    int headerElements =
-        headerDrawer.whereType<NavigationDrawerDestination>().toList().length;
+    int headerElements = headerDrawer
+        .whereType<NavigationDrawerDestination>()
+        .toList()
+        .length;
 
     return NavigationDrawer(
-      selectedIndex:
-          pathToNavigationIndex(context, isDrawerFixed, conversionsOrderDrawer),
+      selectedIndex: pathToNavigationIndex(
+        context,
+        isDrawerFixed,
+        propertiesOrdering.inverse(),
+      ),
       onDestinationSelected: (int selectedPage) {
         if (selectedPage >= headerElements) {
           context.go(
-              '/conversions/${reversePageNumberListMap[conversionsOrderDrawer.indexWhere((val) => val == selectedPage - headerElements)]}');
+            '/conversions/${propertiesOrdering[selectedPage - headerElements].toKebabCase()}',
+          );
           if (!isDrawerFixed) {
             Navigator.of(context).pop();
           }
@@ -177,21 +186,25 @@ class CustomDrawer extends ConsumerWidget {
           context.goNamed('settings');
         }
       },
-      children: <Widget>[
-        ...headerDrawer,
-        ...conversionDrawer,
-      ],
+      children: <Widget>[...headerDrawer, ...propertiesDrawer],
     );
   }
 }
 
-int pathToNavigationIndex(BuildContext context, bool isDrawerFixed,
-    List<int> conversionsOrderDrawer) {
+int pathToNavigationIndex(
+  BuildContext context,
+  bool isDrawerFixed,
+  Map<PROPERTYX, int> inversePropertiesOrdering,
+) {
   final String location = GoRouterState.of(context).uri.toString();
+
   // 3 elements in the header
   if (isDrawerFixed) {
     if (location.startsWith('/conversions/')) {
-      return conversionsOrderDrawer[computeSelectedConversionPage(context)!] +
+      return computeSelectedConversionPage(
+            context,
+            inversePropertiesOrdering,
+          )! +
           3;
     } else {
       return 2; // Settings
@@ -200,7 +213,10 @@ int pathToNavigationIndex(BuildContext context, bool isDrawerFixed,
   // 1 element in the header
   else {
     if (location.startsWith('/conversions/')) {
-      return conversionsOrderDrawer[computeSelectedConversionPage(context)!] +
+      return computeSelectedConversionPage(
+            context,
+            inversePropertiesOrdering,
+          )! +
           1;
     } else {
       return 0; // Settings

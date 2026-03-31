@@ -1,11 +1,9 @@
 {
   "@@locale": "hr",
-  
-  "appName":"Converter NOW",
+  "appName": "Converter NOW",
   "reorder": "Promijeni redoslijed",
   "myOrdering": "Moj redoslijed",
-  "contactDeveloper":"Kontaktiraj programera",
-  "about":"Informacije",
+  "about": "Informacije",
   "lastCurrenciesUpdate": "Zadnje aktualiziranje: ",
   "today": "danas",
   "enableDarkTheme": "Aktiviraj tamnu temu",
@@ -17,7 +15,7 @@
   "drawerLogo": "Logotip u izborniku",
   "rateApp": "Ocijeni program",
   "repoGithub": "Otvori repozitorij na GitHub-u",
-  "contibuteTranslating": "Pomogni prevoditi program",
+  "contributeTranslating": "Pomogni prevoditi program",
   "search": "Pretraga",
   "clearAll": "Isprazni sva polja",
   "calculator": "Kalkulator",
@@ -31,19 +29,22 @@
   "dark": "Tamna",
   "light": "Svijetla",
   "system": "Sustav",
-  "amoledDarkTheme": "AMOLED tamna tema",
+  "pureBlackTheme": "Potpuno crna tema",
+  "propertySelectionOnStartup": "Odabir svojstva pri pokretanju",
+  "propertySelectionOnStartupSubtitle": "Prikaži stranicu za odabir svojstva pri pokretanju na uređajima s malim ekranom.",
   "copy": "Kopiraj",
+  "paste": "Umetni",
   "more": "Više",
   "language": "Jezik",
   "reorderProperties": "Promijeni redoslijed svojstava",
   "reorderUnits": "Promijeni redoslijed jedinica",
   "chooseProperty": "Odaberi svojstvo",
-  "reorderProperty": "Premjesti {property}",
-  "@reorderProperty":{
+  "reorderProperty": "Promijeni redoslijed za {property}",
+  "@reorderProperty": {
     "placeholders": {
       "property": {
         "type": "String",
-        "example": "Lenght"
+        "example": "Length"
       }
     }
   },
@@ -53,58 +54,93 @@
   "undo": "Poništi",
   "routeError1": "Ova stranica ne postoji",
   "routeError2": "Vrati se na prvu stranicu",
-  "ok": "Ok",
-  "@ok": {
+  "ok": "U redu",
+  "revokeInternetAccess": "Isključi pristup internetu",
+  "revokeInternetExplanation": "Ova aplikacija koristi internet za aktualiziranje tečajeva valuta jednom dnevno prilikom otvaranja. To preuzimanje zahtijeva samo nekoliko kilobajta. Međutim, ako ti ova funkcija nije potrebna, možeš isključiti pristup internetu za aplikaciju uključivanjem ove opcije.",
+  "useDeviceColor": "Koristi boje uređaja",
+  "pickColor": "Odaberi boju",
+  "themeColor": "Boja teme",
+  "appearance": "Izgled",
+  "conversions": "Konverzije",
+  "findOutMore": "Saznaj više",
+  "hideUnits": "Sakrij jedinice",
+  "visibleUnits": "{property}, vidljive jedinice",
+  "@visibleUnits": {
+    "placeholders": {
+      "property": {
+        "type": "String",
+        "example": "Length"
+      }
+    }
+  },
+  "hiddenUnits": "Skrivene jedinice",
+  "selectAll": "Označi sve",
+  "unselectAll": "Odznači sve",
+  "backupAndRestore": "Backup & Restore",
+  "@backupAndRestore": {
     "description": "Not yet translated. Once done, remove this comment"
   },
-  "revokeInternetAccess": "Revoke internet access",
-  "@revokeInternetAccess": {
+  "exportSettings": "Export settings",
+  "@exportSettings": {
     "description": "Not yet translated. Once done, remove this comment"
   },
-  "revokeInternetExplanation": "This app uses the internet to update currency exchange rates once a day upon opening. This download only requires a few kilobytes. However, if you don't need this feature, you can prevent the app from accessing the internet by enabling this option.",
-  "@revokeInternetExplanation": {
+  "importSettings": "Import settings",
+  "@importSettings": {
     "description": "Not yet translated. Once done, remove this comment"
   },
-  "useDeviceColor": "Use device color",
-  "@useDeviceColor": {
+  "clearSettings": "Clear all settings",
+  "@clearSettings": {
     "description": "Not yet translated. Once done, remove this comment"
   },
-  "pickColor": "Pick a color",
-  "@pickColor": {
+  "exportSuccess": "Settings exported successfully",
+  "@exportSuccess": {
     "description": "Not yet translated. Once done, remove this comment"
   },
-  "themeColor": "Theme color",
-  "@themeColor": {
+  "importSuccess": "Settings imported successfully",
+  "@importSuccess": {
     "description": "Not yet translated. Once done, remove this comment"
   },
-  "appearance": "Appearance",
-  "@appearance": {
+  "problemImportFile": "There was a problem importing the file",
+  "@problemImportFile": {
     "description": "Not yet translated. Once done, remove this comment"
   },
-  "conversions": "Conversions",
-  "@conversions": {
+  "relatedSettings": "Related settings",
+  "@relatedSettings": {
     "description": "Not yet translated. Once done, remove this comment"
   },
-  "findOutMore": "Find out more",
-  "@findOutMore": {
+  "reason": "Reason",
+  "@reason": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
+  "importError": "Import Error",
+  "@importError": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
+  "confirmationClear": "Are you sure you want to clear all settings? This action cannot be undone.",
+  "@confirmationClear": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
+  "cancel": "Cancel",
+  "@cancel": {
     "description": "Not yet translated. Once done, remove this comment"
   },
 
   "length": "Duljina",
   "area": "Površina",
-  "volume":"Volumen",
+  "volume": "Volumen",
   "time": "Vrijeme",
-  "temperature":"Temperatura",
+  "temperature": "Temperatura",
   "speed": "Brzina",
   "siPrefixes": "SI prefiksi",
   "mass": "Masa",
   "pressure": "Pritisak",
-  "energy":"Energija",
-  "angles":"Kut",
-  "currencies":"Valuta",
+  "energy": "Energija",
+  "angles": "Kut",
+  "currencies": "Valuta",
   "shoeSize": "Veličina obuće",
   "digitalData": "Digitalni podaci",
   "power": "Snaga",
+  "density": "Gustoća",
   "torque": "Zakretni moment",
   "force": "Sila",
   "fuelConsumption": "Potrošnja goriva",
@@ -112,69 +148,98 @@
 
   "meters": "Metar",
   "centimeters": "Centimetar",
-  "inches":"Inč",
+  "inches": "Inč",
   "feet": "Stopa",
-  "nauticalMiles":"Nautička milja",
+  "nauticalMiles": "Nautička milja",
   "yards": "Jard",
   "miles": "Milja",
-  "millimeters":"Milimetar",
+  "millimeters": "Milimetar",
   "micrometers": "Mikrometar",
-  "nanometers":"Nanometar",
+  "nanometers": "Nanometar",
   "angstroms": "Angstrem",
-  "picometers":"Pikometar",
+  "picometers": "Pikometar",
   "kilometers": "Kilometar",
-  "astronomicalUnits":"Astronomska jedinica",
+  "astronomicalUnits": "Astronomska jedinica",
   "lightYears": "Svjetlosna godina",
-  "parsec":"Parsek",
+  "parsec": "Parsek",
   "mils": "Tisućinka inča",
   "feetUsSurvey": "Stopa (US survey)",
 
   "squareMeters": "Kvadratni metar",
   "squareCentimeters": "Kvadratni centimetar",
-  "squareInches":"Kvadratni inč",
+  "squareInches": "Kvadratni inč",
   "squareFeet": "Kvadratna stopa",
   "squareMiles": "Kvadratna milja",
   "squareYard": "Kvadratni jard",
-  "squareMillimeters":"Kvadratni milimetar",
+  "squareMillimeters": "Kvadratni milimetar",
   "squareKilometers": "Kvadratni kilometar",
   "hectares": "Hektar",
   "acres": "Aker",
   "are": "Are",
   "squareFeetUsSurvey": "Kvadratna stopa (US survey)",
 
+  "gramsPerCubicCentimeter": "Gram po kubičnom centimetru",
+  "gramsPerLiter": "Gram po litri",
+  "gramsPerMilliliter": "Gram po mililitru",
+  "gramsPerDeciliter": "Gram po decilitru",
+  "kilogramsPerLiter": "Kilogram po litri",
+  "kilogramsPerCubicMeter": "Kilogram po kubičnom metru",
+  "milligramsPerLiter": "Miligram po litri",
+  "milligramsPerDeciliter": "Miligram po decilitru",
+  "milligramsPerMilliliter": "Miligram po milimetru",
+  "milligramsPerCubicMeter": "Miligram po kubičnom metru",
+  "milligramsPerCubicCentimeter": "Miligram po kubičnom centimetru",
+  "microgramsPerLiter": "Mikrogram po litri",
+  "microgramsPerDeciliter": "Mikrogram po decilitru",
+  "microgramsPerMilliliter": "Mikrogram po milimetru",
+  "poundsPerCubicInches": "Funta po kubičnom inču",
+  "poundsPerCubicFeet": "Funta po kubičnoj stopi",
+
   "cubicMeters": "Kubični metar",
   "liters": "Litra",
   "imperialGallons": "Imperijalni galon",
-  "usGallons":"Američki galon",
+  "usGallons": "Američki galon",
   "imperialPints": "Imperijalna pinta",
   "usPints": "Američka pinta",
   "milliliters": "Mililitar",
   "tablespoonUs": "Američka žlica",
-  "tablespoonAustralian":"Australska žlica",
+  "tablespoonAustralian": "Australska žlica",
   "cups": "Šalica",
   "cubicCentimeters": "Kubični centimetar",
   "cubicFeet": "Kubična stopa",
-  "cubicInches":"Kubični inč",
+  "cubicInches": "Kubični inč",
   "cubicMillimeters": "Kubični milimetar",
   "imperialFluidOunces": "Imperijalna unca tekućine",
   "usFluidOunces": "Američka unca tekućine",
   "imperialGill": "Imperijalni gill",
   "usGill": "Američki gill",
+  "usQuarts": "Četvrtina američkog galona",
+  "microliters": "Mikrolitar",
+  "deciliters": "Decilitar",
+  "centiliters": "Centilitar",
+  "teaspoonsUs": "Teaspoons US",
+  "@teaspoonsUs": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
+  "teaspoonsMetric": "Metric teaspoons",
+  "@teaspoonsMetric": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
 
   "seconds": "Sekunda",
   "deciseconds": "Desetinka sekunde",
   "centiseconds": "Stotinka sekunde",
   "milliseconds": "Tisućinka sekunde",
-  "microseconds":"Mikrosekunda",
+  "microseconds": "Mikrosekunda",
   "nanoseconds": "Nanosekunda",
   "minutes": "Minuta",
   "hours": "Sat",
   "days": "Dan",
-  "weeks":"Tjedan",
+  "weeks": "Tjedan",
   "years": "Godina (365)",
   "lustrum": "Lustrum",
   "decades": "Desetljeće",
-  "centuries":"Stoljeće",
+  "centuries": "Stoljeće",
   "millennium": "Tisućljeće",
 
   "fahrenheit": "Fahrenheit",
@@ -190,15 +255,23 @@
   "milesHour": "Milja na sat",
   "knots": "Čvor",
   "feetSecond": "Stopa u sekundi",
-  "minutesPerKilometer": "Minute po kilometru",
+  "minutesPerKilometer": "Minuta po kilometru",
+  "minutesPerMile": "Minutes per mile",
+  "@minutesPerMile": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
+  "speedOfLight": "Speed of light",
+  "@speedOfLight": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
 
   "grams": "Gram",
   "ettograms": "Etogram",
   "kilograms": "Kilogram",
-  "pounds":" Funta",
+  "pounds": "Funta",
   "ounces": "Unca",
   "quintals": "Kvintal",
-  "tons": "Tona",
+  "tonnes": "Tona",
   "milligrams": "Miligram",
   "uma": "Atomska jedinica mase",
   "carats": "Karat",
@@ -208,13 +281,17 @@
   "stones": "Stones",
 
   "pascal": "Paskal",
-  "atmosphere":"Atmosfera",
+  "atmosphere": "Atmosfera",
   "bar": "Bar",
-  "millibar":"Milibar",
+  "millibar": "Milibar",
   "psi": "Funta po kvatdratnom inču",
   "torr": "Tor",
   "hectoPascal": "Hektopaskal",
-  "inchesOfMercury": "Inča živina stupca",
+  "inchesOfMercury": "Inč živina stupca",
+  "kiloPascal": "Kilopascal",
+  "ksi": "Kilofunta po kvadratnom inču",
+  "megaPascal": "Megapaskal",
+  "gigaPascal": "Gigapaskal",
 
   "joule": "Džul",
   "calories": "Kalorija",
@@ -222,6 +299,15 @@
   "electronvolt": "Elektronvolt",
   "footPound": "Funta po stopi",
   "kilocalories": "Kilokalorija",
+  "kilojoules": "Kilodžul",
+  "watthour": "Watt hour",
+  "@watthour": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
+  "britishThermalUnit": "British thermal unit",
+  "@britishThermalUnit": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
 
   "degree": "Stupanj",
   "minutesDegree": "Minuta",
@@ -258,7 +344,6 @@
   "idr": "Indonezijska rupija",
   "php": "Filipinski pezo",
   "ron": "Rumunjski lej",
-  "bgn": "Bugarski lev",
   "isk": "Islandska kruna",
   "twd": "Novotajvanski dolar",
   "mad": "Marokanski dirham",
@@ -291,6 +376,10 @@
   "poundForceFeet": "Funta-sila stopa",
   "kilogramForceMeter": "Kilogram-sila metar",
   "poundalMeter": "Poundal metar",
+  "poundForceInch": "Pound-force inch",
+  "@poundForceInch": {
+    "description": "Not yet translated. Once done, remove this comment."
+  },
 
   "kilometersLiter": "Kilometar na litru",
   "liters100km": "Litra na 100 km",
@@ -305,11 +394,29 @@
   "bit": "Bit",
   "nibble": "Nibble",
   "kilobit": "Kilobit",
+  "@kilobit": {
+    "description": "Revise this translation to also include the 'decimal' part"
+  },
   "megabit": "Megabit",
+  "@megabit": {
+    "description": "Revise this translation to also include the 'decimal' part"
+  },
   "gigabit": "Gigabit",
+  "@gigabit": {
+    "description": "Revise this translation to also include the 'decimal' part"
+  },
   "terabit": "Terabit",
+  "@terabit": {
+    "description": "Revise this translation to also include the 'decimal' part"
+  },
   "petabit": "Petabit",
+  "@petabit": {
+    "description": "Revise this translation to also include the 'decimal' part"
+  },
   "exabit": "Eksabit",
+  "@exabit": {
+    "description": "Revise this translation to also include the 'decimal' part"
+  },
   "kibibit": "Kibibit",
   "mebibit": "Mebibit",
   "gibibit": "Gibibit",
@@ -318,11 +425,29 @@
   "exbibit": "Eksbibit",
   "byte": "Bajt",
   "kilobyte": "Kilobajt",
+  "@kilobyte": {
+    "description": "Revise this translation to also include the 'decimal' part"
+  },
   "megabyte": "Megabajt",
+  "@megabyte": {
+    "description": "Revise this translation to also include the 'decimal' part"
+  },
   "gigabyte": "Gigabajt",
+  "@gigabyte": {
+    "description": "Revise this translation to also include the 'decimal' part"
+  },
   "terabyte": "Terabajt",
+  "@terabyte": {
+    "description": "Revise this translation to also include the 'decimal' part"
+  },
   "petabyte": "Petabajt",
+  "@petabyte": {
+    "description": "Revise this translation to also include the 'decimal' part"
+  },
   "exabyte": "Eksabajt",
+  "@exabyte": {
+    "description": "Revise this translation to also include the 'decimal' part"
+  },
   "kibibyte": "Kibibajt",
   "mebibyte": "Mebibajt",
   "gibibyte": "Gibibajt",

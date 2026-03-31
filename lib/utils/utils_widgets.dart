@@ -1,6 +1,9 @@
+import 'package:converterpro/data/property_unit_maps.dart';
 import 'package:converterpro/utils/utils.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:translations/app_localizations.dart';
 import 'package:vector_graphics/vector_graphics.dart';
 
 class UnitWidget extends StatefulWidget {
@@ -10,7 +13,8 @@ class UnitWidget extends StatefulWidget {
   final String? Function(String?)? validator;
   final String unitName;
   final String? unitSymbol;
-  final void Function(String)? onChanged;
+  final bool symbolContainsIcon;
+  final void Function(String) onChanged;
 
   const UnitWidget({
     super.key,
@@ -20,7 +24,8 @@ class UnitWidget extends StatefulWidget {
     this.validator,
     required this.unitName,
     this.unitSymbol,
-    this.onChanged,
+    required this.symbolContainsIcon,
+    required this.onChanged,
   });
 
   @override
@@ -51,11 +56,43 @@ class _UnitWidgetState extends State<UnitWidget> {
         validator: widget.validator,
         decoration: InputDecoration(
           labelText: widget.unitName,
-          suffixIcon: widget.unitSymbol == null
+          suffixIcon: focusNode.hasFocus && widget.controller.text.isNotEmpty
+              ? IconButton(
+                  iconSize: 20,
+                  icon: const Icon(Icons.copy),
+                  tooltip: AppLocalizations.of(context)?.copy,
+                  onPressed: () {
+                    Clipboard.setData(
+                      ClipboardData(text: widget.controller.text),
+                    );
+                    HapticFeedback.heavyImpact();
+                  },
+                )
+              : widget.unitSymbol == null
               ? null
               : Padding(
                   padding: const EdgeInsetsDirectional.only(end: 10),
-                  child: Text(widget.unitSymbol!),
+                  child: widget.symbolContainsIcon
+                      ? () {
+                          final symbolSplitted = widget.unitSymbol!.split(' ');
+                          final iconPath = symbolSplitted.removeLast();
+                          final symbol = symbolSplitted.join(' ');
+
+                          return Row(
+                            mainAxisSize: MainAxisSize.min,
+                            spacing: 8,
+                            children: [
+                              Text(symbol),
+                              iconPath.endsWith('.svg.vec')
+                                  ? SvgPicture(
+                                      AssetBytesLoader(iconPath),
+                                      height: 16,
+                                    )
+                                  : Image.asset(iconPath, height: 16),
+                            ],
+                          );
+                        }()
+                      : Text(widget.unitSymbol!),
                 ),
           // Workaround to make suffixIcon always visible
           // See: https://stackoverflow.com/questions/58819979
@@ -64,7 +101,7 @@ class _UnitWidgetState extends State<UnitWidget> {
             minHeight: 0,
           ),
           suffixStyle: TextStyle(
-            color: Theme.of(context).brightness == Brightness.light
+            color: Theme.brightnessOf(context) == Brightness.light
                 ? Colors.black
                 : Colors.white,
           ),
@@ -82,7 +119,10 @@ class _UnitWidgetState extends State<UnitWidget> {
                 : null,
           ),
         ),
-        onChanged: widget.onChanged,
+        onChanged: (text) {
+          widget.onChanged(text);
+          setState(() {});
+        },
       ),
     );
   }
@@ -92,8 +132,11 @@ class SearchUnit {
   String iconAsset;
   String unitName;
   GestureTapCallback onTap;
-  SearchUnit(
-      {required this.iconAsset, required this.unitName, required this.onTap});
+  SearchUnit({
+    required this.iconAsset,
+    required this.unitName,
+    required this.onTap,
+  });
 }
 
 class SearchUnitTile extends StatelessWidget {
@@ -126,22 +169,22 @@ class SuggestionList extends StatelessWidget {
     return ListView(
       children: <Widget>[
         for (int i = 0; i < suggestions.length; i++)
-          SearchUnitTile(suggestions[i])
+          SearchUnitTile(suggestions[i]),
       ],
     );
   }
 }
 
-class SearchGridTile extends StatelessWidget {
+class PropertyGridTile extends StatelessWidget {
   final String iconAsset;
   final String footer;
   final GestureTapCallback onTap;
-  final bool darkMode;
-  const SearchGridTile({
+  final String heroTag;
+  const PropertyGridTile({
     required this.iconAsset,
     required this.footer,
     required this.onTap,
-    required this.darkMode,
+    required this.heroTag,
     super.key,
   });
 
@@ -149,34 +192,43 @@ class SearchGridTile extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: onTap,
-      child: Container(
-        padding: const EdgeInsets.all(5.0),
-        child: GridTile(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              SizedBox(
-                width: 55.0,
-                height: 55.0,
+      customBorder: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(30),
+      ),
+      child: Column(
+        spacing: 12,
+        children: [
+          Expanded(
+            flex: 6,
+            child: Align(
+              alignment: Alignment.bottomCenter,
+              child: Hero(
+                tag: 'icon-$heroTag',
                 child: SvgPicture(
                   AssetBytesLoader(iconAsset),
+                  height: 55,
                   colorFilter: ColorFilter.mode(
-                    darkMode ? Colors.white : Colors.grey,
+                    Theme.of(context).colorScheme.secondary,
                     BlendMode.srcIn,
                   ),
                 ),
               ),
-              const SizedBox(height: 8),
-              Text(
+            ),
+          ),
+          Expanded(
+            flex: 4,
+            child: Hero(
+              tag: 'text-$heroTag',
+              child: Text(
                 footer,
                 textAlign: TextAlign.center,
-                style: const TextStyle(fontSize: 18.0),
+                style: const TextStyle(fontSize: 18, height: 1.1),
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
               ),
-            ],
+            ),
           ),
-        ),
+        ],
       ),
     );
   }
@@ -187,7 +239,6 @@ class DropdownListTile extends StatelessWidget {
   final List<String> items;
   final String value;
   final ValueChanged<String?> onChanged;
-  final TextStyle textStyle;
   final Widget? leading;
 
   /// This widget will return a [ListTile] with a dialog on mobile device and a
@@ -197,94 +248,58 @@ class DropdownListTile extends StatelessWidget {
     required this.items,
     required this.value,
     required this.onChanged,
-    required this.textStyle,
     this.leading,
     ValueKey? key,
   }) : super(key: key);
 
-  static const BorderRadiusGeometry borderRadius =
-      BorderRadius.all(Radius.circular(30));
+  static const BorderRadiusGeometry borderRadius = BorderRadius.all(
+    Radius.circular(30),
+  );
 
   @override
   Widget build(BuildContext context) {
     return switch (Theme.of(context).platform) {
       TargetPlatform.android ||
       TargetPlatform.iOS ||
-      TargetPlatform.fuchsia =>
-        ListTile(
-          leading: leading,
-          title: Text(
-            title,
-            style: textStyle,
-          ),
-          subtitle: Text(value),
-          shape: const RoundedRectangleBorder(borderRadius: borderRadius),
-          onTap: () => showModalBottomSheet(
+      TargetPlatform.fuchsia => ListTile(
+        leading: leading,
+        title: Text(title),
+        subtitle: Text(value),
+        shape: const RoundedRectangleBorder(borderRadius: borderRadius),
+        onTap: () async => onChanged(
+          await showModalBottomRadioList(
             context: context,
-            showDragHandle: true,
-            builder: (context) {
-              return ListView(
-                shrinkWrap: true,
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 16),
-                    child: Text(
-                      title,
-                      style: Theme.of(context).textTheme.titleLarge,
-                    ),
-                  ),
-                  const SizedBox(height: 15),
-                  ...items.map(
-                    (item) => ListTile(
-                      title: Text(item),
-                      leading: item != value
-                          ? SizedBox(
-                              width: Theme.of(context).iconTheme.size,
-                            )
-                          : Icon(
-                              Icons.check,
-                              color: Theme.of(context).colorScheme.primary,
-                            ),
-                      onTap: () {
-                        onChanged(item);
-                        Navigator.pop(context);
-                      },
-                    ),
-                  ),
-                ],
-              );
-            },
+            title: title,
+            items: items,
+            value: value,
           ),
         ),
+      ),
       TargetPlatform.linux ||
       TargetPlatform.windows ||
-      TargetPlatform.macOS =>
-        ListTile(
-          leading: leading,
-          title: Text(
-            title,
-            style: textStyle,
+      TargetPlatform.macOS => ListTile(
+        leading: leading,
+        title: Text(title),
+        shape: const RoundedRectangleBorder(borderRadius: borderRadius),
+        trailing: DropdownMenu<String>(
+          key: key != null
+              ? ValueKey('${(key as ValueKey).value}-dropdown')
+              : null,
+          initialSelection: value,
+          onSelected: onChanged,
+          requestFocusOnTap: false,
+          width: 170,
+          inputDecorationTheme: const InputDecorationTheme(
+            outlineBorder: BorderSide.none,
           ),
-          shape: const RoundedRectangleBorder(borderRadius: borderRadius),
-          trailing: DropdownMenu<String>(
-            key: key != null
-                ? ValueKey('${(key as ValueKey).value}-dropdown')
-                : null,
-            initialSelection: value,
-            onSelected: onChanged,
-            requestFocusOnTap: false,
-            width: 170,
-            inputDecorationTheme: const InputDecorationTheme(
-              outlineBorder: BorderSide.none,
-            ),
-            dropdownMenuEntries: items.map((String item) {
-              return DropdownMenuEntry<String>(
-                value: item,
-                label: item.toString(),
-              );
-            }).toList(),
-          ),
-        )
+          dropdownMenuEntries: items.map((String item) {
+            return DropdownMenuEntry<String>(
+              value: item,
+              label: item.toString(),
+            );
+          }).toList(),
+        ),
+      ),
     };
   }
 }
@@ -294,7 +309,6 @@ class SegmentedButtonListTile extends StatelessWidget {
   final List<({IconData icon, String title})> items;
   final String value;
   final ValueChanged<String?> onChanged;
-  final TextStyle textStyle;
   final Widget? leading;
 
   /// This widget will return a [ListTile] with a dialog on mobile device and a
@@ -304,13 +318,13 @@ class SegmentedButtonListTile extends StatelessWidget {
     required this.items,
     required this.value,
     required this.onChanged,
-    required this.textStyle,
     this.leading,
     ValueKey? key,
   }) : super(key: key);
 
-  static const BorderRadiusGeometry borderRadius =
-      BorderRadius.all(Radius.circular(30));
+  static const BorderRadiusGeometry borderRadius = BorderRadius.all(
+    Radius.circular(30),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -318,18 +332,17 @@ class SegmentedButtonListTile extends StatelessWidget {
       builder: (context, constraints) => constraints.maxWidth > 450
           ? ListTile(
               leading: leading,
-              title: Text(
-                title,
-                style: textStyle,
-              ),
+              title: Text(title),
               shape: const RoundedRectangleBorder(borderRadius: borderRadius),
               trailing: SegmentedButton<String>(
                 segments: items
-                    .map((e) => ButtonSegment<String>(
-                          icon: Icon(e.icon),
-                          value: e.title,
-                          tooltip: e.title,
-                        ))
+                    .map(
+                      (e) => ButtonSegment<String>(
+                        icon: Icon(e.icon),
+                        value: e.title,
+                        tooltip: e.title,
+                      ),
+                    )
                     .toList(),
                 selected: {value},
                 onSelectionChanged: (val) => onChanged(val.first),
@@ -337,51 +350,53 @@ class SegmentedButtonListTile extends StatelessWidget {
             )
           : ListTile(
               leading: leading,
-              title: Text(
-                title,
-                style: textStyle,
-              ),
+              title: Text(title),
               subtitle: Text(value),
               shape: const RoundedRectangleBorder(borderRadius: borderRadius),
-              onTap: () => showModalBottomSheet(
-                context: context,
-                showDragHandle: true,
-                builder: (context) {
-                  return ListView(
-                    shrinkWrap: true,
-                    children: [
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 16),
-                        child: Text(
-                          title,
-                          style: Theme.of(context).textTheme.titleLarge,
-                        ),
-                      ),
-                      const SizedBox(height: 15),
-                      ...items.map(
-                        (item) => ListTile(
-                          title: Text(item.title),
-                          leading: item.title != value
-                              ? SizedBox(
-                                  width: Theme.of(context).iconTheme.size,
-                                )
-                              : Icon(
-                                  Icons.check,
-                                  color: Theme.of(context).colorScheme.primary,
-                                ),
-                          onTap: () {
-                            onChanged(item.title);
-                            Navigator.pop(context);
-                          },
-                        ),
-                      ),
-                    ],
-                  );
-                },
+              onTap: () async => onChanged(
+                await showModalBottomRadioList(
+                  context: context,
+                  title: title,
+                  items: items.map((e) => e.title).toList(),
+                  value: value,
+                ),
               ),
             ),
     );
   }
+}
+
+Future<String?> showModalBottomRadioList({
+  required BuildContext context,
+  required String title,
+  required List<String> items,
+  required String value,
+}) {
+  return showModalBottomSheet<String?>(
+    context: context,
+    showDragHandle: true,
+    builder: (context) {
+      return ListView(
+        shrinkWrap: true,
+        children: [
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: Text(title, style: Theme.of(context).textTheme.titleLarge),
+          ),
+          const SizedBox(height: 15),
+          RadioGroup(
+            groupValue: value,
+            onChanged: (value) => Navigator.pop(context, value),
+            child: Column(
+              children: items
+                  .map((item) => RadioListTile(value: item, title: Text(item)))
+                  .toList(),
+            ),
+          ),
+        ],
+      );
+    },
+  );
 }
 
 class SplashScreenWidget extends StatelessWidget {
@@ -391,8 +406,8 @@ class SplashScreenWidget extends StatelessWidget {
     return const Scaffold(
       body: Center(
         child: SvgPicture(
-          AssetBytesLoader('assets/app_icons/logo.svg.vec'),
-          width: 150,
+          AssetBytesLoader('assets/app_icons_opti/logo.svg.vec'),
+          width: 160,
         ),
       ),
     );
@@ -416,4 +431,24 @@ class ConstrainedContainer extends StatelessWidget {
       ),
     );
   }
+}
+
+/// This method will return a List of [PropertyGridTile], needed in order to
+/// display the gridtiles in the search
+List<PropertyGridTile> getPropertyGridTiles(
+  void Function(PROPERTYX) onTap,
+  BuildContext context,
+  List<PROPERTYX> orderList,
+) {
+  final propertyUiMap = getPropertyUiMap(context);
+  return orderList.indexed.map((e) {
+    final propertyUi = propertyUiMap[e.$2]!;
+    return PropertyGridTile(
+      key: ValueKey('gridtile-${e.$1}'),
+      heroTag: e.$2.toString(),
+      iconAsset: propertyUi.icon,
+      footer: propertyUi.name,
+      onTap: () => onTap(e.$2),
+    );
+  }).toList();
 }

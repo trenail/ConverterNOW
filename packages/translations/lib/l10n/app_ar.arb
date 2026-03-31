@@ -1,11 +1,10 @@
 {
   "@@locale": "ar",
-  
-  "appName":"Converter NOW",
+
+  "appName": "Converter NOW",
   "reorder": "الترتيب",
   "myOrdering": "ترتيبي الخاص",
-  "contactDeveloper":"تواصل مع المطور",
-  "about":"حول",
+  "about": "حول",
   "lastCurrenciesUpdate": "أخر تحديث: ",
   "today": "اليوم",
   "enableDarkTheme": "تمكين المظهر الداكن",
@@ -17,7 +16,7 @@
   "drawerLogo": "Drawer logo",
   "rateApp": "قيم التطبيق",
   "repoGithub": "تصفح مستودع الكود على منصة ال Github",
-  "contibuteTranslating": "ساهم في ترجمة التطبيق",
+  "contributeTranslating": "ساهم في ترجمة التطبيق",
   "search": "بحث",
   "clearAll": "مسح الكل",
   "calculator": "الآلة الحاسبة",
@@ -31,19 +30,34 @@
   "dark": "داكن",
   "light": "فاتح",
   "system": "إعتماداً على النظام",
-  "amoledDarkTheme": "مظهر AMOLED المظلم",
+  "pureBlackTheme": "مظهر AMOLED المظلم",
+  "@pureBlackTheme": {
+    "description": "Revise this translation"
+  },
+  "propertySelectionOnStartup": "Property selection on startup",
+  "@propertySelectionOnStartup": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
+  "propertySelectionOnStartupSubtitle": "Show the property selection page on startup on small screen devices",
+  "@propertySelectionOnStartupSubtitle": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
   "copy": "نسخ",
+  "paste": "Paste",
+  "@paste": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
   "more": "المزيد",
   "language": "اللغة",
   "reorderProperties": "ترتيب الكميات",
   "reorderUnits": "ترتيب الوحدات",
   "chooseProperty": "إختر كمية",
   "reorderProperty": "ترتيب {property}",
-  "@reorderProperty":{
+  "@reorderProperty": {
     "placeholders": {
       "property": {
         "type": "String",
-        "example": "Lenght"
+        "example": "Length"
       }
     }
   },
@@ -89,22 +103,99 @@
   "@findOutMore": {
     "description": "Not yet translated. Once done, remove this comment"
   },
+  "hideUnits": "Hide units",
+  "@hideUnits": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
+  "visibleUnits": "{property}, visible units",
+  "@visibleUnits": {
+    "placeholders": {
+      "property": {
+        "type": "String",
+        "example": "Length"
+      }
+    }
+  },
+  "hiddenUnits": "Hidden units",
+  "@hiddenUnits": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
+  "selectAll": "Select all",
+  "@selectAll": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
+  "unselectAll": "Unselect all",
+  "@unselectAll": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
+  "backupAndRestore": "Backup & Restore",
+  "@backupAndRestore": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
+  "exportSettings": "Export settings",
+  "@exportSettings": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
+  "importSettings": "Import settings",
+  "@importSettings": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
+  "clearSettings": "Clear all settings",
+  "@clearSettings": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
+  "exportSuccess": "Settings exported successfully",
+  "@exportSuccess": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
+  "importSuccess": "Settings imported successfully",
+  "@importSuccess": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
+  "problemImportFile": "There was a problem importing the file",
+  "@problemImportFile": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
+  "relatedSettings": "Related settings",
+  "@relatedSettings": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
+  "reason": "Reason",
+  "@reason": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
+  "importError": "Import Error",
+  "@importError": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
+  "confirmationClear": "Are you sure you want to clear all settings? This action cannot be undone.",
+  "@confirmationClear": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
+  "cancel": "Cancel",
+  "@cancel": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
 
   "length": "الطول",
   "area": "المساحة",
-  "volume":"الحجم",
+  "volume": "الحجم",
   "time": "الزمن",
-  "temperature":"درجة الحرارة",
+  "temperature": "درجة الحرارة",
   "speed": "السرعة",
   "siPrefixes": "SI سوابق",
   "mass": "الكتلة",
   "pressure": "الضغط",
-  "energy":"الطاقة",
-  "angles":"الزاوية",
-  "currencies":"العُمُلات",
+  "energy": "الطاقة",
+  "angles": "الزاوية",
+  "currencies": "العُمُلات",
   "shoeSize": "مِقياس الحذاء",
   "digitalData": "البيانات الرقمية",
   "power": "القُدرة",
+  "density": "Density",
+  "@density": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
   "torque": "عزم الدوران",
   "force": "القوة",
   "fuelConsumption": "إستهلاك الوقود",
@@ -112,20 +203,20 @@
 
   "meters": "متر",
   "centimeters": "سنتيمتر",
-  "inches":"بوصة",
+  "inches": "بوصة",
   "feet": "قدم",
-  "nauticalMiles":"ميل بحري",
+  "nauticalMiles": "ميل بحري",
   "yards": "ياردة",
   "miles": "ميل",
-  "millimeters":"مليمتر",
+  "millimeters": "مليمتر",
   "micrometers": "ميكرومتر",
-  "nanometers":"نانومتر",
+  "nanometers": "نانومتر",
   "angstroms": "أنغستروم",
-  "picometers":"بيكومتر",
+  "picometers": "بيكومتر",
   "kilometers": "كيلومتر",
-  "astronomicalUnits":"الوحدات الفلكية",
+  "astronomicalUnits": "الوحدات الفلكية",
   "lightYears": "سنة ضوئية",
-  "parsec":"فرسخ فلكي",
+  "parsec": "فرسخ فلكي",
   "mils": "جزء من ألف من البوصة",
   "feetUsSurvey": "قدم (المقياس أمريكي)",
   "@feetUsSurvey": {
@@ -134,11 +225,11 @@
 
   "squareMeters": "متر مربع",
   "squareCentimeters": "سنتيمتر مربع",
-  "squareInches":"بوصة مربعة",
+  "squareInches": "بوصة مربعة",
   "squareFeet": "قدم مربع",
   "squareMiles": "ميل مربع",
   "squareYard": "ياردة مربعة",
-  "squareMillimeters":"مليمتر مربع",
+  "squareMillimeters": "مليمتر مربع",
   "squareKilometers": "كيلومتر مربع",
   "hectares": "هكتار",
   "acres": "فدان",
@@ -148,39 +239,128 @@
     "description": "Not yet translated. Once done, remove this comment"
   },
 
+  "gramsPerCubicCentimeter": "Grams per Cubic Centimeter",
+  "@gramsPerCubicCentimeter": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
+  "gramsPerLiter": "Grams per Liter",
+  "@gramsPerLiter": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
+  "gramsPerMilliliter": "Grams per Milliliter",
+  "@gramsPerMilliliter": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
+  "gramsPerDeciliter": "Grams per Deciliter",
+  "@gramsPerDeciliter": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
+  "kilogramsPerLiter": "Kilograms per Liter",
+  "@kilogramsPerLiter": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
+  "kilogramsPerCubicMeter": "Kilograms per Cubic Meter",
+  "@kilogramsPerCubicMeter": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
+  "milligramsPerLiter": "Milligrams per Liter",
+  "@milligramsPerLiter": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
+  "milligramsPerDeciliter": "Milligrams per Deciliter",
+  "@milligramsPerDeciliter": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
+  "milligramsPerMilliliter": "Milligrams per Milliliter",
+  "@milligramsPerMilliliter": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
+  "milligramsPerCubicMeter": "Milligrams per Cubic Meter",
+  "@milligramsPerCubicMeter": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
+  "milligramsPerCubicCentimeter": "Milligrams per Cubic Centimeter",
+  "@milligramsPerCubicCentimeter": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
+  "microgramsPerLiter": "Micrograms per Liter",
+  "@microgramsPerLiter": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
+  "microgramsPerDeciliter": "Micrograms per Deciliter",
+  "@microgramsPerDeciliter": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
+  "microgramsPerMilliliter": "Micrograms per Milliliter",
+  "@microgramsPerMilliliter": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
+  "poundsPerCubicInches": "Pounds per Cubic Inches",
+  "@poundsPerCubicInches": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
+  "poundsPerCubicFeet": "Pounds per Cubic Feet",
+  "@poundsPerCubicFeet": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
+
   "cubicMeters": "متر مكعب",
   "liters": "لتر",
   "imperialGallons": "غالون إمبراطوري",
-  "usGallons":"غالون أمريكي",
+  "usGallons": "غالون أمريكي",
   "imperialPints": "باينت إمبراطوري",
   "usPints": "باينت أمريكي",
   "milliliters": "ملليلتر",
   "tablespoonUs": "ملعقة طعام أمريكية",
-  "tablespoonAustralian":"ملعقة طعام أُسترالية",
+  "tablespoonAustralian": "ملعقة طعام أُسترالية",
   "cups": "كوب",
   "cubicCentimeters": "سنتيمتر مكعب",
   "cubicFeet": "قدم مكعب",
-  "cubicInches":"بوصة مكعبة",
+  "cubicInches": "بوصة مكعبة",
   "cubicMillimeters": "ملليمتر مكعب",
   "imperialFluidOunces": "أونصة سائلة",
   "usFluidOunces": "أونصة سائلة أمريكية",
   "imperialGill": "جل",
   "usGill": "جل أمريكي",
+  "usQuarts": "US Quarts",
+  "@usQuarts": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
+  "microliters": "Microliters",
+  "@microliters": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
+  "deciliters": "Deciliters",
+  "@deciliters": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
+  "centiliters": "Centiliters",
+  "@centiliters": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
+  "teaspoonsUs": "Teaspoons US",
+  "@teaspoonsUs": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
+  "teaspoonsMetric": "Metric teaspoons",
+  "@teaspoonsMetric": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
 
   "seconds": "ثانية",
   "deciseconds": "ديسي ثانية",
   "centiseconds": "سنتي ثانية",
   "milliseconds": "ملي ثانية",
-  "microseconds":"ميكرو ثانية",
+  "microseconds": "ميكرو ثانية",
   "nanoseconds": "نانو ثانية",
   "minutes": "دقيقة",
   "hours": "ساعة",
   "days": "يوم",
-  "weeks":"أسبوع",
+  "weeks": "أسبوع",
   "years": "سنة (365)",
   "lustrum": "لوسترم",
   "decades": "عقد",
-  "centuries":"قرن",
+  "centuries": "قرن",
   "millennium": "ألفية",
 
   "fahrenheit": "فهرنهايت",
@@ -197,14 +377,22 @@
   "knots": "عقدة",
   "feetSecond": "قدم في الثانية",
   "minutesPerKilometer": "دقيقة لكل كيلومتر",
+  "minutesPerMile": "Minutes per mile",
+  "@minutesPerMile": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
+  "speedOfLight": "Speed of light",
+  "@speedOfLight": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
 
   "grams": "غرام",
   "ettograms": "إيتو غرام",
   "kilograms": "كيلوغرام",
-  "pounds":" رطل",
+  "pounds": "رطل",
   "ounces": "أونصة",
   "quintals": "كنتال",
-  "tons": "طن",
+  "tonnes": "طن",
   "milligrams": "مليغرام",
   "uma": "وحدة كتل ذرية",
   "carats": "قيراط",
@@ -214,13 +402,29 @@
   "stones": "حجر",
 
   "pascal": "باسكال",
-  "atmosphere":"مقياس الغلاف الجوي",
+  "atmosphere": "مقياس الغلاف الجوي",
   "bar": "بار",
-  "millibar":"ملي بار",
+  "millibar": "ملي بار",
   "psi": "رطل لكل بوصة مربعة",
   "torr": "تور",
   "hectoPascal": "هكتو باسكال",
   "inchesOfMercury": "بوصة زئبق",
+  "kiloPascal": "Kilopascal",
+  "@kiloPascal": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
+  "ksi": "Kilopounds per square inch",
+  "@ksi": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
+  "megaPascal": "Megapascal",
+  "@megaPascal": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
+  "gigaPascal": "Gigapascal",
+  "@gigaPascal": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
 
   "joule": "جول",
   "calories": "سعرة الحرارية)كالوري)",
@@ -229,6 +433,18 @@
   "footPound": "قدم - رطل",
   "kilocalories": "Kilocalories",
   "@kilocalories": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
+  "kilojoules": "Kilojoules",
+  "@kilojoules": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
+  "watthour": "Watt hour",
+  "@watthour": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
+  "britishThermalUnit": "British thermal unit",
+  "@britishThermalUnit": {
     "description": "Not yet translated. Once done, remove this comment"
   },
 
@@ -267,7 +483,6 @@
   "idr": "روبية إندونيسية",
   "php": "بيسو فلبيني",
   "ron": "ليو روماني",
-  "bgn": "ليف بلغاري",
   "isk": "كرونة آيسلندية",
   "twd": "دولار تايواني",
   "mad": "درهم مغربي",
@@ -300,6 +515,13 @@
   "poundForceFeet": "رطل قدم",
   "kilogramForceMeter": "قوة كيلوغرام متر",
   "poundalMeter": "Poundal meter",
+  "@poundalMeter": {
+    "description": "Not yet translated. Once done, remove this comment."
+  },
+  "poundForceInch": "Pound-force inch",
+  "@poundForceInch": {
+    "description": "Not yet translated. Once done, remove this comment."
+  },
 
   "kilometersLiter": "كليومتر لكل لتر",
   "liters100km": "لتر لكل 100 كلم",
@@ -314,11 +536,29 @@
   "bit": "بت",
   "nibble": "نايبل",
   "kilobit": "كيلوبت",
+  "@kilobit": {
+    "description": "Revise this translation to also include the 'decimal' part"
+  },
   "megabit": "ميغابت",
+  "@megabit": {
+    "description": "Revise this translation to also include the 'decimal' part"
+  },
   "gigabit": "جيجابت",
+  "@gigabit": {
+    "description": "Revise this translation to also include the 'decimal' part"
+  },
   "terabit": "تيرابت",
+  "@terabit": {
+    "description": "Revise this translation to also include the 'decimal' part"
+  },
   "petabit": "بيتابت",
+  "@petabit": {
+    "description": "Revise this translation to also include the 'decimal' part"
+  },
   "exabit": "إكسابت",
+  "@exabit": {
+    "description": "Revise this translation to also include the 'decimal' part"
+  },
   "kibibit": "كيبيبت",
   "mebibit": "ميبيبت",
   "gibibit": "جيبيبت",
@@ -327,11 +567,29 @@
   "exbibit": "إكسبيبت",
   "byte": "بايت",
   "kilobyte": "كيلوبايت",
+  "@kilobyte": {
+    "description": "Revise this translation to also include the 'decimal' part"
+  },
   "megabyte": "ميغابابت",
+  "@megabyte": {
+    "description": "Revise this translation to also include the 'decimal' part"
+  },
   "gigabyte": "جيجابابت",
+  "@gigabyte": {
+    "description": "Revise this translation to also include the 'decimal' part"
+  },
   "terabyte": "تيرابابت",
+  "@terabyte": {
+    "description": "Revise this translation to also include the 'decimal' part"
+  },
   "petabyte": "بيتابابت",
+  "@petabyte": {
+    "description": "Revise this translation to also include the 'decimal' part"
+  },
   "exabyte": "إكسابابت",
+  "@exabyte": {
+    "description": "Revise this translation to also include the 'decimal' part"
+  },
   "kibibyte": "كيبي بايت",
   "mebibyte": "مبي بايت",
   "gibibyte": "جيبي بايت",

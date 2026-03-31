@@ -1,10 +1,9 @@
 {
   "@@locale": "de",
-  
+
   "appName": "Converter NOW",
   "reorder": "Anordnen",
   "myOrdering": "Meine Anordnung",
-  "contactDeveloper": "Kontaktiere den Entwickler.",
   "about": "Über die App",
   "lastCurrenciesUpdate": "Letzte Aktualisierung: ",
   "today": "Heute",
@@ -17,7 +16,7 @@
   "drawerLogo": "Logo anzeigen",
   "rateApp": "App bewerten",
   "repoGithub": "Öffne das Repo auf GitHub.",
-  "contibuteTranslating": "Unterstütze uns bei der Übersetzung der App.",
+  "contributeTranslating": "Unterstütze uns bei der Übersetzung der App.",
   "search": "Suche",
   "clearAll": "Leere alles",
   "calculator": "Rechner",
@@ -31,19 +30,34 @@
   "dark": "Dunkel",
   "light": "Hell",
   "system": "System",
-  "amoledDarkTheme": "schwarzes AMOLED-Thema",
+  "pureBlackTheme": "schwarzes AMOLED-Thema",
+  "@pureBlackTheme": {
+    "description": "Revise this translation"
+  },
+  "propertySelectionOnStartup": "Property selection on startup",
+  "@propertySelectionOnStartup": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
+  "propertySelectionOnStartupSubtitle": "Show the property selection page on startup on small screen devices",
+  "@propertySelectionOnStartupSubtitle": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
   "copy": "Kopieren",
+  "paste": "Paste",
+  "@paste": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
   "more": "Mehr",
   "language": "Sprache",
   "reorderProperties": "Reihenfolge der Kategorien ändern",
   "reorderUnits": "Reihenfolge innerhalb der Kategorien ändern",
   "chooseProperty": "Eigenschaft wählen",
   "reorderProperty": "{property} anordnen",
-  "@reorderProperty":{
+  "@reorderProperty": {
     "placeholders": {
       "property": {
         "type": "String",
-        "example": "Lenght"
+        "example": "Length"
       }
     }
   },
@@ -89,6 +103,80 @@
   "@findOutMore": {
     "description": "Not yet translated. Once done, remove this comment"
   },
+  "hideUnits": "Hide units",
+  "@hideUnits": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
+  "visibleUnits": "{property}, visible units",
+  "@visibleUnits": {
+    "description": "Not yet translated. Once done, remove this comment",
+    "placeholders": {
+      "property": {
+        "type": "String",
+        "example": "Length"
+      }
+    }
+  },
+  "hiddenUnits": "Hidden units",
+  "@hiddenUnits": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
+  "selectAll": "Select all",
+  "@selectAll": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
+  "unselectAll": "Unselect all",
+  "@unselectAll": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
+  "backupAndRestore": "Backup & Restore",
+  "@backupAndRestore": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
+  "exportSettings": "Export settings",
+  "@exportSettings": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
+  "importSettings": "Import settings",
+  "@importSettings": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
+  "clearSettings": "Clear all settings",
+  "@clearSettings": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
+  "exportSuccess": "Settings exported successfully",
+  "@exportSuccess": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
+  "importSuccess": "Settings imported successfully",
+  "@importSuccess": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
+  "problemImportFile": "There was a problem importing the file",
+  "@problemImportFile": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
+  "relatedSettings": "Related settings",
+  "@relatedSettings": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
+  "reason": "Reason",
+  "@reason": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
+  "importError": "Import Error",
+  "@importError": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
+  "confirmationClear": "Are you sure you want to clear all settings? This action cannot be undone.",
+  "@confirmationClear": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
+  "cancel": "Cancel",
+  "@cancel": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
 
   "length": "Länge",
   "area": "Fläche",
@@ -105,6 +193,10 @@
   "shoeSize": "Schuhgröße",
   "digitalData": "Digitale Daten",
   "power": "Leistung",
+  "density": "Density",
+  "@density": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
   "torque": "Drehmoment",
   "force": "Kraft",
   "fuelConsumption": "Spritverbrauch",
@@ -142,6 +234,71 @@
   "are": "Ar / Are",
   "squareFeetUsSurvey": "Quadratfuß (US survey)",
 
+  "gramsPerCubicCentimeter": "Grams per Cubic Centimeter",
+  "@gramsPerCubicCentimeter": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
+  "gramsPerLiter": "Grams per Liter",
+  "@gramsPerLiter": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
+  "gramsPerMilliliter": "Grams per Milliliter",
+  "@gramsPerMilliliter": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
+  "gramsPerDeciliter": "Grams per Deciliter",
+  "@gramsPerDeciliter": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
+  "kilogramsPerLiter": "Kilograms per Liter",
+  "@kilogramsPerLiter": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
+  "kilogramsPerCubicMeter": "Kilograms per Cubic Meter",
+  "@kilogramsPerCubicMeter": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
+  "milligramsPerLiter": "Milligrams per Liter",
+  "@milligramsPerLiter": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
+  "milligramsPerDeciliter": "Milligrams per Deciliter",
+  "@milligramsPerDeciliter": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
+  "milligramsPerMilliliter": "Milligrams per Milliliter",
+  "@milligramsPerMilliliter": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
+  "milligramsPerCubicMeter": "Milligrams per Cubic Meter",
+  "@milligramsPerCubicMeter": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
+  "milligramsPerCubicCentimeter": "Milligrams per Cubic Centimeter",
+  "@milligramsPerCubicCentimeter": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
+  "microgramsPerLiter": "Micrograms per Liter",
+  "@microgramsPerLiter": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
+  "microgramsPerDeciliter": "Micrograms per Deciliter",
+  "@microgramsPerDeciliter": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
+  "microgramsPerMilliliter": "Micrograms per Milliliter",
+  "@microgramsPerMilliliter": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
+  "poundsPerCubicInches": "Pounds per Cubic Inches",
+  "@poundsPerCubicInches": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
+  "poundsPerCubicFeet": "Pounds per Cubic Feet",
+  "@poundsPerCubicFeet": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
+
   "cubicMeters": "Kubikmeter",
   "liters": "Liter",
   "imperialGallons": "Gallonen (Imperial)",
@@ -160,6 +317,30 @@
   "usFluidOunces": "US-Flüssigunzen",
   "imperialGill": "Gill (Imperial)",
   "usGill": "US-Gill",
+  "usQuarts": "US Quarts",
+  "@usQuarts": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
+  "microliters": "Microliters",
+  "@microliters": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
+  "deciliters": "Deciliters",
+  "@deciliters": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
+  "centiliters": "Centiliters",
+  "@centiliters": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
+  "teaspoonsUs": "Teaspoons US",
+  "@teaspoonsUs": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
+  "teaspoonsMetric": "Metric teaspoons",
+  "@teaspoonsMetric": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
 
   "seconds": "Sekunden",
   "deciseconds": "Dezisekunden",
@@ -174,7 +355,7 @@
   "years": "Jahre (365)",
   "lustrum": "Jahrfünft",
   "decades": "Jahrzehnte",
-  "centuries":"Jahrhunderte",
+  "centuries": "Jahrhunderte",
   "millennium": "Jahrtausende",
 
   "fahrenheit": "Fahrenheit",
@@ -191,6 +372,14 @@
   "knots": "Knoten",
   "feetSecond": "Fuß pro Sekunde",
   "minutesPerKilometer": "Minuten pro Kilometer",
+  "minutesPerMile": "Minutes per mile",
+  "@minutesPerMile": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
+  "speedOfLight": "Speed of light",
+  "@speedOfLight": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
 
   "grams": "Gramm",
   "ettograms": "Hektogramm",
@@ -198,7 +387,7 @@
   "pounds": "Pfund (imperial)",
   "ounces": "Unzen (imperial)",
   "quintals": "Zentner / Quintal (100 kg)",
-  "tons": "Tonnen",
+  "tonnes": "Tonnen",
   "milligrams": "Milligramm",
   "uma": "Atomare Masseneinheiten",
   "carats": "Metrisches Karat",
@@ -212,9 +401,25 @@
   "bar": "Bar",
   "millibar": "Millibar",
   "psi": "Pfund pro Quadratzoll",
-  "torr": "Torr (Millimeter-Quecksilbersäule)",
+  "torr": "Millimeter-Quecksilbersäule (Torr)",
   "hectoPascal": "Hektopascal",
   "inchesOfMercury": "Zoll Quecksilber",
+  "kiloPascal": "Kilopascal",
+  "@kiloPascal": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
+  "ksi": "Kilopounds per square inch",
+  "@ksi": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
+  "megaPascal": "Megapascal",
+  "@megaPascal": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
+  "gigaPascal": "Gigapascal",
+  "@gigaPascal": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
 
   "joule": "Joule",
   "calories": "Kalorien",
@@ -222,6 +427,18 @@
   "electronvolt": "Elektronenvolt",
   "footPound": "Foot-Pound",
   "kilocalories": "Kilokalorien",
+  "kilojoules": "Kilojoules",
+  "@kilojoules": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
+  "watthour": "Watt hour",
+  "@watthour": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
+  "britishThermalUnit": "British thermal unit",
+  "@britishThermalUnit": {
+    "description": "Not yet translated. Once done, remove this comment"
+  },
 
   "degree": "Grad",
   "minutesDegree": "Minuten",
@@ -258,7 +475,6 @@
   "idr": "Indonesische Rupiah",
   "php": "Philippinischer Peso",
   "ron": "Rumänischer Leu",
-  "bgn": "Bulgarischer Lew",
   "isk": "Isländische Krone",
   "twd": "Neuer Taiwan-Dollar",
   "mad": "Marokkanischer Dirham",
@@ -291,6 +507,10 @@
   "poundForceFeet": "Pound-Force-Feet",
   "kilogramForceMeter": "Kilopondmeter",
   "poundalMeter": "Poundalmeter",
+  "poundForceInch": "Pound-force inch",
+  "@poundForceInch": {
+    "description": "Not yet translated. Once done, remove this comment."
+  },
 
   "kilometersLiter": "Kilometer pro Liter",
   "liters100km": "Liter pro 100 km",
@@ -305,11 +525,29 @@
   "bit": "Bit",
   "nibble": "Nibble",
   "kilobit": "Kilobit",
+  "@kilobit": {
+    "description": "Revise this translation to also include the 'decimal' part"
+  },
   "megabit": "Megabit",
+  "@kilobit": {
+    "description": "Revise this translation to also include the 'decimal' part"
+  },
   "gigabit": "Gigabit",
+  "@kilobit": {
+    "description": "Revise this translation to also include the 'decimal' part"
+  },
   "terabit": "Terabit",
+  "@kilobit": {
+    "description": "Revise this translation to also include the 'decimal' part"
+  },
   "petabit": "Petabit",
+  "@kilobit": {
+    "description": "Revise this translation to also include the 'decimal' part"
+  },
   "exabit": "Exabit",
+  "@kilobit": {
+    "description": "Revise this translation to also include the 'decimal' part"
+  },
   "kibibit": "Kibibit",
   "mebibit": "Mebibit",
   "gibibit": "Gibibit",
@@ -318,11 +556,29 @@
   "exbibit": "Exbibit",
   "byte": "Byte",
   "kilobyte": "Kilobyte",
+  "@kilobit": {
+    "description": "Revise this translation to also include the 'decimal' part"
+  },
   "megabyte": "Megabyte",
+  "@kilobit": {
+    "description": "Revise this translation to also include the 'decimal' part"
+  },
   "gigabyte": "Gigabyte",
+  "@kilobit": {
+    "description": "Revise this translation to also include the 'decimal' part"
+  },
   "terabyte": "Terabyte",
+  "@kilobit": {
+    "description": "Revise this translation to also include the 'decimal' part"
+  },
   "petabyte": "Petabyte",
+  "@kilobit": {
+    "description": "Revise this translation to also include the 'decimal' part"
+  },
   "exabyte": "Exabyte",
+  "@kilobit": {
+    "description": "Revise this translation to also include the 'decimal' part"
+  },
   "kibibyte": "Kibibyte",
   "mebibyte": "Mebibyte",
   "gibibyte": "Gibibyte",

@@ -2,7 +2,6 @@
 import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:quick_actions/quick_actions.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:units_converter/models/unit.dart';
@@ -16,7 +15,7 @@ Future<void> launchURL(
 }
 
 ///Saves the key value with SharedPreferences
-saveSettings(String key, dynamic value) async {
+void saveSettings(String key, dynamic value) async {
   SharedPreferences prefs = await SharedPreferences.getInstance();
   if (value is bool) {
     prefs.setBool(key, value);
@@ -37,7 +36,7 @@ enum VALIDATOR {
   octal,
   hexadecimal,
   rational,
-  rationalNonNegative
+  rationalNonNegative,
 }
 
 class UnitData {
@@ -52,53 +51,28 @@ class UnitData {
     required this.tec,
     this.property,
     this.validator = VALIDATOR.rationalNonNegative,
-    this.textInputType =
-        const TextInputType.numberWithOptions(decimal: true, signed: false),
+    this.textInputType = const TextInputType.numberWithOptions(
+      decimal: true,
+      signed: false,
+    ),
   });
 
   RegExp getValidator() => switch (validator) {
-        VALIDATOR.binary => RegExp(r'^[0-1]+$'),
-        VALIDATOR.octal => RegExp(r'^[0-7]+$'),
-        VALIDATOR.decimal => RegExp(r'^[0-9]+$'),
-        VALIDATOR.hexadecimal => RegExp(r'^[0-9A-Fa-f]+$'),
-        VALIDATOR.rational => RegExp(r'^([+-]?\d+)\.?(\d*)(e[+-]?\d+)?$'),
-        _ => RegExp(r'^(\+?\d+)\.?(\d*)(e[+-]?\d+)?$'),
-      };
+    VALIDATOR.binary => RegExp(r'^[0-1]+$'),
+    VALIDATOR.octal => RegExp(r'^[0-7]+$'),
+    VALIDATOR.decimal => RegExp(r'^[0-9]+$'),
+    VALIDATOR.hexadecimal => RegExp(r'^[0-9A-Fa-f]+$'),
+    VALIDATOR.rational => RegExp(r'^([+-]?\d+)\.?(\d*)(e[+-]?\d+)?$'),
+    _ => RegExp(r'^(\+?\d+)\.?(\d*)(e[+-]?\d+)?$'),
+  };
 }
-
-/// Maps a string (path of the url) to a number value. This should be in the
-/// same order as in property_unit_list.dart
-const Map<String, int> pageNumberMap = {
-  'length': 0,
-  'area': 1,
-  'volume': 2,
-  'currencies': 3,
-  'time': 4,
-  'temperature': 5,
-  'speed': 6,
-  'mass': 7,
-  'force': 8,
-  'fuel-consumption': 9,
-  'numeral-systems': 10,
-  'pressure': 11,
-  'energy': 12,
-  'power': 13,
-  'angle': 14,
-  'shoe-size': 15,
-  'digital-data': 16,
-  'si-prefixes': 17,
-  'torque': 18,
-};
-
-/// Contains the same information of [pageNumberMap] but reversed. So I can
-/// access to the strings faster.
-final List<String> reversePageNumberListMap = pageNumberMap.keys.toList();
 
 /// PROPERTYX stands for PROPERTY extended and want to extends the PROPERTY enum
 /// defined in units_converter package
 enum PROPERTYX {
   angle,
   area,
+  density,
   currencies,
   digitalData,
   energy,
@@ -118,56 +92,64 @@ enum PROPERTYX {
   volume,
 }
 
-class PropertyUi {
-  final PROPERTYX property;
+typedef PropertyUi = ({String name, String icon, String selectedIcon});
 
-  /// human readable name
-  final String name;
-  final String imagePath;
-
-  PropertyUi(this.property, this.name, this.imagePath);
-}
-
-class UnitUi {
-  /// name of the unit
-  final dynamic unit;
-
-  /// human readable name
-  final String name;
-  final String imagePath;
-  final PROPERTYX property;
-
-  UnitUi(this.unit, this.name, this.imagePath, this.property);
-}
-
-void initializeQuickAction(
-    {required void Function(String index) onActionSelection,
-    required List<int> conversionsOrderDrawer,
-    required List<PropertyUi> propertyUiList}) {
+void initializeQuickAction({
+  required void Function(String index) onActionSelection,
+  required List<PROPERTYX> conversionsOrderDrawer,
+  required Map<PROPERTYX, PropertyUi> propertyUiMap,
+}) {
   // If it is not on a mobile device, return, otherwise set the quick actions
   final bool isMobileDevice = !kIsWeb && (Platform.isIOS || Platform.isAndroid);
   if (!isMobileDevice) return;
   const QuickActions()
     ..initialize(onActionSelection)
-    ..setShortcutItems([1, 2, 3].map((e) {
-      final index = conversionsOrderDrawer.indexWhere((val) => val == e);
-      return ShortcutItem(
-        type: index.toString(),
-        localizedTitle: propertyUiList[index].name,
-        icon: 'launch_image',
-      );
-    }).toList());
+    ..setShortcutItems(
+      conversionsOrderDrawer
+          .take(3)
+          .map(
+            (e) => ShortcutItem(
+              type: e.toString(),
+              localizedTitle: propertyUiMap[e]!.name,
+              icon: 'launch_image',
+            ),
+          )
+          .toList(),
+    );
 }
 
 Color getIconColor(ThemeData theme) =>
     theme.brightness == Brightness.light ? Colors.black45 : Colors.white70;
 
-void updateNavBarColor(ColorScheme colorscheme) {
-  var mySystemTheme = SystemUiOverlayStyle.light.copyWith(
-      systemNavigationBarColor: ElevationOverlay.applySurfaceTint(
-    colorscheme.surfaceContainer,
-    Colors.transparent,
-    3,
-  ));
-  SystemChrome.setSystemUIOverlayStyle(mySystemTheme);
+int _floatToInt8(double x) => (x * 255.0).round() & 0xff;
+
+int color2Int(Color color) =>
+    _floatToInt8(color.a) << 24 |
+    _floatToInt8(color.r) << 16 |
+    _floatToInt8(color.g) << 8 |
+    _floatToInt8(color.b) << 0;
+
+/// Converts PROPERTYX.digitalData to a kebab String like 'digital-data'
+extension KebabCaseExtension on PROPERTYX {
+  String toKebabCase() => toString()
+      .split('.')
+      .last
+      .replaceAllMapped(
+        RegExp(r'([A-Z])'),
+        (match) => '-${match[0]!.toLowerCase()}',
+      );
+}
+
+PROPERTYX kebabStringToPropertyX(String string) {
+  final lowerCaseString = string.replaceAll('-', '').toLowerCase();
+  return PROPERTYX.values.firstWhere(
+    (e) => e.toString().toLowerCase() == 'propertyx.$lowerCaseString',
+  );
+}
+
+@pragma('vm:prefer-inline')
+void dPrint(String Function() message) {
+  if (kDebugMode) {
+    debugPrint(message());
+  }
 }

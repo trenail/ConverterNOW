@@ -1,3 +1,4 @@
+import 'package:converterpro/app_router.dart';
 import 'package:converterpro/helpers/responsive_helper.dart';
 import 'package:calculator_widget/calculator_widget.dart';
 import 'package:converterpro/models/conversions.dart';
@@ -19,6 +20,8 @@ class AppScaffold extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
+
     void openCalculator() {
       showModalBottomSheet<void>(
         context: context,
@@ -30,22 +33,25 @@ class AppScaffold extends ConsumerWidget {
     }
 
     void clearAll(bool isDrawerFixed) {
-      final int page = pageNumberMap[GoRouterState.of(context)
-          .uri
-          .toString()
-          .substring('/conversions/'.length)]!;
+      final currentProperty = kebabStringToPropertyX(
+        GoRouterState.of(
+          context,
+        ).uri.toString().substring('/conversions/'.length),
+      );
       if (ref
           .read(ConversionsNotifier.provider.notifier)
-          .shouldShowSnackbar(page)) {
-        ref.read(ConversionsNotifier.provider.notifier).clearAllValues(page);
+          .shouldShowSnackbar(currentProperty)) {
+        ref
+            .read(ConversionsNotifier.provider.notifier)
+            .clearAllValues(currentProperty);
         //Snackbar undo request
         final SnackBar snackBar = SnackBar(
-          content: Text(AppLocalizations.of(context)!.undoClearAllMessage),
+          content: Text(l10n.undoClearAllMessage),
           behavior: SnackBarBehavior.floating,
           width: isDrawerFixed ? 400 : null,
           action: SnackBarAction(
             key: const ValueKey('undoClearAll'),
-            label: AppLocalizations.of(context)!.undo,
+            label: l10n.undo,
             onPressed: () {
               ref
                   .read(ConversionsNotifier.provider.notifier)
@@ -59,106 +65,123 @@ class AppScaffold extends ConsumerWidget {
 
     void openSearch() {
       ref.read(PropertiesOrderNotifier.provider).whenData((orderList) async {
-        final int? newPage = await showSearch(
+        Future.delayed(const Duration(milliseconds: 300), () {
+          ref.read(conversionPageHeroEnabledProvider.notifier).state = true;
+        });
+        final selectedProperty = await showSearch<PROPERTYX?>(
           context: context,
           delegate: CustomSearchDelegate(orderList),
         );
-        if (newPage != null) {
+        if (selectedProperty != null) {
+          Future.delayed(const Duration(milliseconds: 300), () {
+            ref.read(conversionPageHeroEnabledProvider.notifier).state = false;
+          });
           final String targetPath =
-              '/conversions/${reversePageNumberListMap[newPage]}';
-          // ignore: use_build_context_synchronously
-          if (GoRouterState.of(context).uri.toString() != targetPath) {
-            // ignore: use_build_context_synchronously
+              '/conversions/${selectedProperty.toKebabCase()}';
+
+          if (context.mounted &&
+              GoRouterState.of(context).uri.toString() != targetPath) {
             context.go(targetPath);
           }
+        } else {
+          return ref.read(conversionPageHeroEnabledProvider.notifier).state =
+              false;
         }
       });
     }
 
-    return LayoutBuilder(builder: (context, constraints) {
-      // ignore: no_leading_underscores_for_local_identifiers
-      final bool _isDrawerFixed = isDrawerFixed(constraints.maxWidth);
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        // ignore: no_leading_underscores_for_local_identifiers
+        final bool _isDrawerFixed = isDrawerFixed(constraints.maxWidth);
 
-      AppPage selectedSection = computeSelectedSection(context);
+        AppPage selectedSection = computeSelectedSection(context);
 
-      Widget drawer = CustomDrawer(
-        isDrawerFixed: _isDrawerFixed,
-        openCalculator: openCalculator,
-        openSearch: openSearch,
-      );
+        Widget drawer = CustomDrawer(
+          isDrawerFixed: _isDrawerFixed,
+          openCalculator: openCalculator,
+          openSearch: openSearch,
+        );
 
-      final ret = _isDrawerFixed
-          ? Scaffold(
-              body: SafeArea(
-                child: Row(
+        final ret = _isDrawerFixed
+            ? Scaffold(
+                body: Row(
                   children: <Widget>[
                     drawer,
                     Expanded(child: child),
                   ],
                 ),
-              ),
-              floatingActionButton: (selectedSection == AppPage.conversions &&
-                      MediaQuery.viewInsetsOf(context).bottom == 0)
-                  ? FloatingActionButton(
-                      key: const ValueKey('clearAll'),
-                      onPressed: () => clearAll(_isDrawerFixed),
-                      tooltip: AppLocalizations.of(context)!.clearAll,
-                      child: const Icon(Icons.clear_outlined),
-                    )
-                  : null,
-            )
-          : Scaffold(
-              drawer: drawer,
-              body: SafeArea(child: child),
-              floatingActionButtonLocation:
-                  FloatingActionButtonLocation.endContained,
-              bottomNavigationBar: selectedSection == AppPage.conversions
-                  ? BottomAppBar(
-                      child: Row(
-                        mainAxisSize: MainAxisSize.max,
-                        children: [
-                          IconButton(
-                            tooltip: AppLocalizations.of(context)!.search,
-                            icon: const Icon(Icons.search),
-                            onPressed: openSearch,
-                          ),
-                          IconButton(
-                            tooltip: AppLocalizations.of(context)!.calculator,
-                            icon: const Icon(Icons.calculate_outlined),
-                            onPressed: openCalculator,
-                          ),
-                        ],
-                      ),
-                    )
-                  : null,
-              floatingActionButton: (selectedSection == AppPage.conversions &&
-                      MediaQuery.viewInsetsOf(context).bottom == 0)
-                  ? FloatingActionButton(
-                      key: const ValueKey('clearAll'),
-                      onPressed: () => clearAll(_isDrawerFixed),
-                      tooltip: AppLocalizations.of(context)!.clearAll,
-                      child: const Icon(Icons.clear_outlined),
-                    )
-                  : null,
-            );
+                floatingActionButton:
+                    (selectedSection == AppPage.conversions &&
+                        MediaQuery.viewInsetsOf(context).bottom == 0)
+                    ? FloatingActionButton(
+                        key: const ValueKey('clearAll'),
+                        onPressed: () => clearAll(_isDrawerFixed),
+                        tooltip: l10n.clearAll,
+                        child: const Icon(Icons.clear_outlined),
+                      )
+                    : null,
+              )
+            : Scaffold(
+                drawer: drawer,
+                body: child,
+                floatingActionButtonLocation:
+                    FloatingActionButtonLocation.endContained,
+                bottomNavigationBar: selectedSection == AppPage.conversions
+                    ? BottomAppBar(
+                        child: Row(
+                          mainAxisSize: MainAxisSize.max,
+                          children: [
+                            IconButton(
+                              tooltip: l10n.search,
+                              icon: const Icon(Icons.search),
+                              onPressed: openSearch,
+                            ),
+                            IconButton(
+                              tooltip: l10n.calculator,
+                              icon: const Icon(Icons.calculate_outlined),
+                              onPressed: openCalculator,
+                            ),
+                          ],
+                        ),
+                      )
+                    : null,
+                floatingActionButton:
+                    (selectedSection == AppPage.conversions &&
+                        MediaQuery.viewInsetsOf(context).bottom == 0)
+                    ? FloatingActionButton(
+                        key: const ValueKey('clearAll'),
+                        onPressed: () => clearAll(_isDrawerFixed),
+                        tooltip: l10n.clearAll,
+                        child: const Icon(Icons.clear_outlined),
+                      )
+                    : null,
+              );
 
-      return Shortcuts(
-        shortcuts: <LogicalKeySet, Intent>{
-          LogicalKeySet(LogicalKeyboardKey.control, LogicalKeyboardKey.keyK):
-              const ActivateIntent(),
-        },
-        child: Actions(
-          actions: <Type, Action<Intent>>{
-            ActivateIntent: CallbackAction<ActivateIntent>(
-              onInvoke: (ActivateIntent intent) {
-                openSearch();
-                return null;
-              },
-            ),
+        return Shortcuts(
+          shortcuts: <LogicalKeySet, Intent>{
+            LogicalKeySet(LogicalKeyboardKey.control, LogicalKeyboardKey.keyK):
+                const ActivateIntent(),
+            // Workaround for linux platform. See github.com/flutter/flutter/issues/156806
+            LogicalKeySet(
+              LogicalKeyboardKey.control,
+              LogicalKeyboardKey.keyK,
+              LogicalKeyboardKey.numLock,
+            ): const ActivateIntent(),
           },
-          child: ret,
-        ),
-      );
-    });
+          child: Actions(
+            actions: <Type, Action<Intent>>{
+              ActivateIntent: CallbackAction<ActivateIntent>(
+                onInvoke: (ActivateIntent intent) {
+                  openSearch();
+                  return null;
+                },
+              ),
+            },
+            child: ret,
+          ),
+        );
+      },
+    );
   }
 }

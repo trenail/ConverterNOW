@@ -1,4 +1,4 @@
-FROM debian:12-slim AS builder
+FROM --platform=linux/amd64 debian:13-slim AS builder
 
 USER root
 
@@ -25,7 +25,7 @@ RUN DEBIAN_FRONTEND=noninteractive apt-get update && \
     DEBIAN_FRONTEND=noninteractive apt-get clean && \
     rm -rf /var/lib/apt/lists/*
 
-RUN git clone --depth 1 --branch ${FLUTTER_VERSION} https://github.com/flutter/flutter.git ${FLUTTER_HOME}
+RUN git clone --branch ${FLUTTER_VERSION} https://github.com/flutter/flutter.git ${FLUTTER_HOME}
 
 RUN flutter config --no-enable-windows-desktop --no-enable-macos-desktop --no-enable-linux-desktop --no-enable-android --no-enable-ios --enable-web && \
     flutter channel stable && \
@@ -36,13 +36,16 @@ RUN flutter config --no-enable-windows-desktop --no-enable-macos-desktop --no-en
 WORKDIR /app
 COPY . .
 
-RUN dart pub global activate melos && \
+RUN flutter pub global activate melos && \
     melos bootstrap && \
-    flutter build web --release --wasm
+    flutter build web --release --wasm --no-web-resources-cdn
 
-FROM nginx:1.27-alpine3.20-slim
+FROM nginx:alpine-slim
 
 COPY --from=builder /app/build/web /usr/share/nginx/html
+
+# Workaround, remove once https://github.com/nginx/nginx/pull/448 has been merged
+RUN sed -i -E 's|application/javascript\s+js;|application/javascript       js mjs;|' /etc/nginx/mime.types
 
 EXPOSE 80
 

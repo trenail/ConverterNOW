@@ -1,10 +1,11 @@
-import 'package:converterpro/utils/property_unit_list.dart';
+import 'package:converterpro/data/property_unit_maps.dart';
+import 'package:converterpro/utils/utils.dart';
 import 'package:converterpro/utils/utils_widgets.dart';
 import 'package:flutter/material.dart';
 import 'package:translations/app_localizations.dart';
 
-class CustomSearchDelegate extends SearchDelegate<int> {
-  final List<int> orderList;
+class CustomSearchDelegate extends SearchDelegate<PROPERTYX?> {
+  final List<PROPERTYX> orderList;
 
   CustomSearchDelegate(this.orderList);
 
@@ -17,29 +18,28 @@ class CustomSearchDelegate extends SearchDelegate<int> {
         progress: transitionAnimation,
       ),
       onPressed: () {
-        close(context, 0);
+        close(context, null);
       },
     );
   }
 
   @override
   Widget buildSuggestions(BuildContext context) {
-    final Brightness brightness = Theme.of(context).brightness;
-
-    final List<SearchUnit> dataSearch = getSearchUnitsList((int pageNumber) {
-      close(context, pageNumber);
+    final List<SearchUnit> dataSearch = getSearchUnitsList((PROPERTYX result) {
+      close(context, result);
     }, context);
-    final List<SearchGridTile> allConversions = initializeGridSearch(
-      (int pageNumber) {
-        close(context, pageNumber);
+    final List<PropertyGridTile> allConversions = getPropertyGridTiles(
+      (PROPERTYX result) {
+        close(context, result);
       },
       context,
-      brightness == Brightness.dark,
       orderList,
     );
 
-    final Iterable<SearchUnit> suggestions = dataSearch.where((searchUnit) =>
-        searchUnit.unitName.toLowerCase().contains(query.toLowerCase()));
+    final Iterable<SearchUnit> suggestions = dataSearch.where(
+      (searchUnit) =>
+          searchUnit.unitName.toLowerCase().contains(query.toLowerCase()),
+    );
     //.toLowercase in order to be case insesitive
 
     return query.isNotEmpty
@@ -71,4 +71,40 @@ class CustomSearchDelegate extends SearchDelegate<int> {
         ),
     ];
   }
+}
+
+/// This method will return a List of [SearchUnit], needed in order to display the tiles in the search
+List<SearchUnit> getSearchUnitsList(
+  void Function(PROPERTYX) onTap,
+  BuildContext context,
+) {
+  List<SearchUnit> searchUnitsList = [];
+  final propertyUiMap = getPropertyUiMap(context);
+  final unitUiMap = getUnitUiMap(context);
+
+  for (final property in propertyUiMap.entries) {
+    final propertyx = property.key;
+    final propertyUi = property.value;
+    final propertyImagePath = property.value.icon;
+    // Add properties in search
+    searchUnitsList.add(
+      SearchUnit(
+        iconAsset: propertyImagePath,
+        unitName: propertyUi.name,
+        onTap: () => onTap(property.key),
+      ),
+    );
+    // Add units in search
+    searchUnitsList.addAll(
+      unitUiMap[propertyx]!.values.map(
+        (e) => SearchUnit(
+          iconAsset: propertyImagePath,
+          unitName: e,
+          onTap: () => onTap(propertyx),
+        ),
+      ),
+    );
+  }
+
+  return searchUnitsList;
 }

@@ -1,6 +1,10 @@
+import 'package:collection/collection.dart';
 import 'package:converterpro/app_router.dart';
 import 'package:converterpro/models/order.dart';
-import 'package:converterpro/utils/property_unit_list.dart';
+import 'package:converterpro/data/default_order.dart';
+import 'package:converterpro/data/property_unit_maps.dart';
+import 'package:converterpro/models/settings.dart';
+import 'package:converterpro/styles/consts.dart';
 import 'package:converterpro/utils/utils.dart';
 import 'package:converterpro/utils/utils_widgets.dart';
 import 'package:flutter/material.dart';
@@ -13,26 +17,31 @@ class SplashScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     if (ref.watch(isEverythingLoadedProvider)) {
-      final conversionsOrderDrawer =
-          ref.read(PropertiesOrderNotifier.provider).value!;
-      List<PropertyUi> propertyUiList = getPropertyUiList(context);
+      final conversionsOrderDrawer = ref
+          .read(PropertiesOrderNotifier.provider)
+          .value!;
       initializeQuickAction(
         conversionsOrderDrawer: conversionsOrderDrawer,
-        propertyUiList: propertyUiList,
-        onActionSelection: (String shortcutType) {
-          final int index = int.parse(shortcutType);
-          context.go('/conversions/${reversePageNumberListMap[index]}');
+        propertyUiMap: getPropertyUiMap(context),
+        onActionSelection: (String shortcut) {
+          final selectedProperty = defaultPropertiesOrder.firstWhereOrNull(
+            (e) => e.toString() == shortcut,
+          );
+          if (selectedProperty != null) {
+            context.go('/conversions/${selectedProperty.toKebabCase()}');
+          }
         },
       );
 
       WidgetsBinding.instance.addPostFrameCallback(
         (_) => GoRouter.of(context).go(
-          '/conversions/${reversePageNumberListMap[conversionsOrderDrawer.indexWhere((val) => val == 0)]}',
+          MediaQuery.sizeOf(context).width > pixelFixedDrawer ||
+                  !ref.read(propertySelectionOnStartupProvider).value!
+              ? '/conversions/${conversionsOrderDrawer[0].toKebabCase()}'
+              : '/conversions',
         ),
       );
     }
-
-    updateNavBarColor(Theme.of(context).colorScheme);
 
     return const SplashScreenWidget();
   }

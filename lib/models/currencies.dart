@@ -1,6 +1,6 @@
 import 'dart:convert';
 import 'package:converterpro/models/settings.dart';
-import 'package:flutter/material.dart';
+import 'package:converterpro/utils/utils.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:http/http.dart' as http;
@@ -9,36 +9,35 @@ import 'package:shared_preferences/shared_preferences.dart';
 class Currencies {
   static const defaultExchangeRates = {
     'EUR': 1.0,
-    'AUD': 1.5586,
-    'BGN': 1.9558,
-    'BRL': 5.5512,
-    'CAD': 1.4494,
-    'CHF': 1.0051,
-    'CNY': 7.2729,
-    'CZK': 24.011,
-    'DKK': 7.4387,
-    'GBP': 0.888,
-    'HKD': 8.4471,
-    'HUF': 396.96,
-    'IDR': 16412.0,
-    'ILS': 3.7032,
-    'INR': 88.096,
-    'ISK': 154.3,
-    'JPY': 139.02,
-    'KRW': 1343.41,
-    'MXN': 20.4391,
-    'MYR': 4.689,
-    'NOK': 10.6945,
-    'NZD': 1.7014,
-    'PHP': 59.44,
-    'PLN': 4.6888,
-    'RON': 4.9423,
-    'SEK': 11.2528,
-    'SGD': 1.4311,
-    'THB': 35.751,
-    'TRY': 20.3196,
-    'USD': 1.0814,
-    'ZAR': 18.2482,
+    'AUD': 1.6514,
+    'BRL': 6.0127,
+    'CAD': 1.4856,
+    'CHF': 0.9442,
+    'CNY': 7.6141,
+    'CZK': 25.043,
+    'DKK': 7.459,
+    'GBP': 0.83215,
+    'HKD': 8.1554,
+    'HUF': 402.95,
+    'IDR': 16980.33,
+    'ILS': 3.7341,
+    'INR': 90.81,
+    'ISK': 147.3,
+    'JPY': 160.09,
+    'KRW': 1509.5,
+    'MXN': 21.3146,
+    'MYR': 4.647,
+    'NOK': 11.6515,
+    'NZD': 1.8352,
+    'PHP': 60.487,
+    'PLN': 4.1653,
+    'RON': 4.977,
+    'SEK': 11.2445,
+    'SGD': 1.4052,
+    'THB': 35.238,
+    'TRY': 37.9486,
+    'USD': 1.0478,
+    'ZAR': 19.2555,
   };
 
   /// The conversion rates with respect to EUR
@@ -49,7 +48,7 @@ class Currencies {
 
   Currencies({
     this.exchangeRates = defaultExchangeRates,
-    this.lastUpdate = '2023-01-13',
+    this.lastUpdate = '2025-02-15',
   });
 
   /// Transform the exchangeRates map into a json that can be stored
@@ -79,19 +78,20 @@ class Currencies {
 
 class CurrenciesNotifier extends AsyncNotifier<Currencies> {
   static final provider = AsyncNotifierProvider<CurrenciesNotifier, Currencies>(
-      CurrenciesNotifier.new);
-  late SharedPreferences pref;
+    CurrenciesNotifier.new,
+  );
+  late SharedPreferencesWithCache pref;
 
   @override
   Future<Currencies> build() async {
-    pref = await ref.watch(sharedPref.future);
+    pref = await ref.read(sharedPref.future);
 
     final String now = DateFormat("yyyy-MM-dd").format(DateTime.now());
     // Let's search before if we already have downloaded the exchange rates
     String? lastUpdate = pref.getString("lastUpdateCurrencies");
     // if I have never updated the conversions or if I have updated before today
     // I have to update
-    if (!(ref.read(RevokeInternetNotifier.provider).valueOrNull ?? false) &&
+    if (!(ref.read(revokeInternetProvider).value ?? false) &&
         (lastUpdate == null || lastUpdate != now)) {
       return _downloadCurrencies();
     }
@@ -108,8 +108,9 @@ class CurrenciesNotifier extends AsyncNotifier<Currencies> {
     String? lastUpdate = pref.getString('lastUpdateCurrencies');
     String? currenciesRead = pref.getString('currenciesRates');
     if (currenciesRead != null) {
-      return Currencies.fromJson(currenciesRead)
-          .copyWith(lastUpdate: lastUpdate);
+      return Currencies.fromJson(
+        currenciesRead,
+      ).copyWith(lastUpdate: lastUpdate);
     }
     return Currencies();
   }
@@ -117,8 +118,9 @@ class CurrenciesNotifier extends AsyncNotifier<Currencies> {
   /// Updates the currencies exchange rates with the latest values. It will also
   /// update the status at the end (updated or error)
   Future<Currencies> _downloadCurrencies() async {
-    final stringRequest =
-        Currencies.defaultExchangeRates.keys.where((e) => e != 'EUR').join('+');
+    final stringRequest = Currencies.defaultExchangeRates.keys
+        .where((e) => e != 'EUR')
+        .join('+');
     try {
       var response = await http.get(
         Uri.https(
@@ -145,13 +147,10 @@ class CurrenciesNotifier extends AsyncNotifier<Currencies> {
         }
         pref.setString('currenciesRates', jsonEncode(exchangeRates));
         pref.setString('lastUpdateCurrencies', lastUpdate);
-        return Currencies(
-          exchangeRates: exchangeRates,
-          lastUpdate: lastUpdate,
-        );
+        return Currencies(exchangeRates: exchangeRates, lastUpdate: lastUpdate);
       }
     } catch (e) {
-      debugPrint(e.toString());
+      dPrint(e.toString);
     }
     return _readSavedCurrencies();
   }
